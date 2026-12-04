@@ -2706,3 +2706,29 @@ Before proposing another campaign test, explicitly report:
 13. PROPOSED NEXT TEST
 
 Do not substitute conversational memory for the sources above.
+
+## PiKVM cabling map (learned 2026-12-04)
+
+- On this PiKVM (CM4 on the Waveshare carrier stack), the USB-C path
+  carries BOTH power and the USB gadget (keyboard/mouse). Powering her
+  from a host's USB port makes that same host the keyboard/mouse
+  target — power source and KVM target are the same machine on that
+  cord.
+- Configuration found working on the morning of 2026-12-04: that cord
+  ran from the PiKVM to a front USB port on Camrui, so Camrui was both
+  power source and KVM target. Camrui enumerated the gadget as "PiKVM
+  Composite Device" (USB 1d6b:0104) among its own input devices. Two
+  typing tests sent during diagnosis were typed into Camrui's console,
+  not the dev machine's.
+- The stack had a SECOND power feed at the same time: a cord from a
+  rear USB port of the stack to the dev machine. Pulling the Camrui
+  cord alone did not power the PiKVM down; both cords had to be
+  pulled.
+- Two other ports on the adapter — the ones tried as "top" and
+  "bottom" during the 2026-12-04 test — are NOT the gadget path:
+  moving a cable between them produced no events in the PiKVM's kernel
+  log and no device on the dev machine.
+- Boot-switch rule (repeated from the procedure above): boot with the
+  switch OFF, flip ON only after she is fully booted, and never
+  power-cycle with it ON — with the switch ON at power-up the unit
+  sits in USB boot mode and does not boot from its card.
