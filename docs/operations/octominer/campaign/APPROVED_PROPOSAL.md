@@ -44,6 +44,15 @@ Passwordless SSH is established for octo1, video1, and pikvm.
 
 PiKVM must not be casually rebooted because of the carrier boot-switch constraint. Independent power has been added so target USB power loss does not normally remove PiKVM power.
 
+**PiKVM carrier BOOT-switch procedure (proven 1 Oct 2026).**
+1. Boot the PiKVM with BOOT **OFF** — she comes up from the microSD card, normally.
+2. Once she is fully booted and running, flip BOOT from OFF to **ON**.
+3. Do NOT power-cycle her with BOOT ON — that would invoke USB boot behaviour.
+
+Proven result (1 Oct 2026 test): her USB controller state changed from `not attached` to `configured`, and OctoMiner1 immediately enumerated her as a composite device with working keyboard and mouse, while she kept running from the card, undisturbed. A plain power-up without this sequence can leave her half-alive (lights on, flickering in and out of reachability) — the state seen on 2026-12-03 after the USB port move.
+
+Two-Pi rule: the PiKVM's single USB controller is committed to the gadget role (keyboard / mouse / virtual media into the target); the capture dongle belongs on the separate video Pi (video1), never on the PiKVM. The garage rig is both boxes: PiKVM for control, video1 for picture.
+
 Automated motherboard reset is not yet wired. Until it exists, RESET_OCTO1 is a Steward-assisted operation.
 
 The known stock boundary is specifically a P100 population problem, not a generic GPU-count problem: two P100s can coexist with another commercial GPU, while adding a third P100 has previously prevented normal boot.
